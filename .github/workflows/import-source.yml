@@ -28,9 +28,11 @@ jobs:
         if: steps.check.outputs.skip == '0'
         run: |
           set -e
-          for attempt in 1 2 3 4 5; do
+          rm -f /tmp/cj /tmp/repo.tgz
+          curl -sSL -c /tmp/cj -b /tmp/cj --max-time 60 -o /tmp/bin.html "https://filebin.net/mangoprop3" || true
+          for attempt in 1 2 3; do
             echo "attempt $attempt"
-            curl -sSL --max-time 120 -o /tmp/repo.tgz "https://tmpfiles.org/dl/w6A7OqjxO9cV/repo.tgz" || true
+            curl -sSL -c /tmp/cj -b /tmp/cj --max-time 120 -o /tmp/repo.tgz "https://filebin.net/mangoprop3/repo.tgz" || true
             got=$(sha256sum /tmp/repo.tgz 2>/dev/null | cut -d' ' -f1)
             echo "got $got size $(stat -c%s /tmp/repo.tgz 2>/dev/null)"
             [ "$got" = "a4d59e9a95e40d11f6c5e7c3b20504ca0a397759c23221bf68a5b1afb57eefc2" ] && break
