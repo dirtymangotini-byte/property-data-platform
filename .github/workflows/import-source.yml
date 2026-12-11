@@ -1,0 +1,53 @@
+name: import-source
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check whether the source is already here
+        id: check
+        run: |
+          if [ -f pyproject.toml ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; else echo "skip=0" >> "$GITHUB_OUTPUT"; fi
+      - name: Download and unpack the archive
+        if: steps.check.outputs.skip == '0'
+        run: |
+          set +e
+          ok=0
+          for attempt in 1 2 3 4 5; do
+            echo "attempt $attempt"
+            curl -sSL --max-time 120 -o /tmp/repo.tgz "https://tmpfiles.org/dl/wIABO3b71rov/repo.tgz"
+            got=$(sha256sum /tmp/repo.tgz 2>/dev/null | cut -d' ' -f1)
+            echo "got $got"
+            if [ "$got" = "a4d59e9a95e40d11f6c5e7c3b20504ca0a397759c23221bf68a5b1afb57eefc2" ]; then ok=1; break; fi
+            sleep 15
+          done
+          if [ "$ok" != "1" ]; then echo "download failed"; exit 1; fi
+          tar xzf /tmp/repo.tgz -C "$GITHUB_WORKSPACE"
+          find .github/workflows -name '*.yml' ! -name 'import-source.yml' -delete
+          ls -la
+      - name: Commit the source
+        if: steps.check.outputs.skip == '0'
+        run: |
+          git config user.name "dirtymangotini-byte"
+          git config user.email "dirtymangotini@gmail.com"
+          git add -A
+          git commit -m "UK property data platform: pipeline, analysis, API, dashboard and docs" || echo "nothing to commit"
+          git push
+      - name: Remove this one-off workflow
+        if: steps.check.outputs.skip == '0'
+        run: |
+          rm -f .github/workflows/import-source.yml
+          git add -A
+          git commit -m "Remove the one-off import workflow"
+          git push || true
