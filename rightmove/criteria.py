@@ -78,7 +78,6 @@ _ALLOWED_KEYS = {
     "max_bedrooms",
     "property_types",
     "keywords",
-    "sort_type",
     "must_have_keywords",
     "exclude_keywords",
     "max_days_since_added",
@@ -189,7 +188,6 @@ class Criterion:
     max_bedrooms: int | None = None
     property_types: list[str] = field(default_factory=list)
     keywords: str | None = None
-    sort_type: int | None = None
     must_have_keywords: list[str] = field(default_factory=list)
     exclude_keywords: list[str] = field(default_factory=list)
     max_days_since_added: int | None = None
@@ -207,7 +205,6 @@ class Criterion:
             "max_bedrooms": self.max_bedrooms,
             "property_types": property_types_filter(self.property_types),
             "keywords": self.keywords,
-            "sort_type": self.sort_type,
             "max_days_since_added": self.max_days_since_added,
         }
 
@@ -241,10 +238,6 @@ class Criterion:
                 else None
             ),
             keywords=params.get("keywords"),
-            # A results URL carries its sort in ``sortType``. Dropping it would
-            # rebuild the search as "newest first" and lose the keyword
-            # ranking that makes ``keywords=hmo`` useful (sortType=18).
-            sort_type=_optional_int(params.get("sortType"), key="sortType"),
             max_days_since_added=_optional_int(
                 params.get("maxDaysSinceAdded"), key="maxDaysSinceAdded"
             ),
@@ -367,7 +360,6 @@ def _parse_entry(raw: Any, index: int) -> Criterion:
         keywords=(
             str(raw["keywords"]).strip() if raw.get("keywords") not in (None, "") else None
         ),
-        sort_type=_optional_int(raw.get("sort_type"), key="sort_type"),
         must_have_keywords=_as_list(
             raw.get("must_have_keywords"), key="must_have_keywords"
         ),

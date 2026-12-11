@@ -4,7 +4,7 @@
 # it sees in data/rightmove.sqlite3 and reports only listings that are new or
 # have changed price/status since the previous run.
 #
-# Replace the example below with Mango's real searches. Both a place name and a
+# Replace the example below with your own searches. Both a place name and a
 # full Rightmove results URL work:
 #
 #   location: "Bristol"          # a place, postcode or outcode

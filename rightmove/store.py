@@ -364,17 +364,36 @@ class Store:
                 self.conn.execute(f"PRAGMA user_version = {target}")
 
     # -- writes ----------------------------------------------------------
-    def upsert_listing(self, record: dict, *, observed_at: str | None = None) -> dict:
+    def upsert_listing(
+        self,
+        record: dict,
+        *,
+        observed_at: str | None = None,
+        last_seen: str | None = None,
+    ) -> dict:
         """Insert or update a listing, recording any price/status change.
+
+        ``observed_at`` stamps the price-history row.  ``last_seen`` is when
+        the listing was last observed and defaults to ``observed_at``.  The
+        loader passes both so a historical report keeps its own dates.
 
         Returns ``{"is_new", "price_changed", "status_changed"}``.
         """
         with self._lock:
-            return self._upsert_listing(record, observed_at=observed_at)
+            return self._upsert_listing(
+                record, observed_at=observed_at, last_seen=last_seen
+            )
 
-    def _upsert_listing(self, record: dict, *, observed_at: str | None = None) -> dict:
+    def _upsert_listing(
+        self,
+        record: dict,
+        *,
+        observed_at: str | None = None,
+        last_seen: str | None = None,
+    ) -> dict:
         listing_id = str(record["listing_id"])
         now = observed_at or record.get("observed_at") or utcnow()
+        seen_at = last_seen or record.get("last_seen") or now
         data = dict(record)
         data["property_key"] = data.get("property_key") or property_key(
             data.get("display_address"), data.get("postcode")
@@ -394,9 +413,11 @@ class Store:
         status_changed = False
 
         started = data.get("first_visible_date") or (
-            existing["first_seen"] if existing else now
+            existing["first_seen"]
+            if existing
+            else data.get("first_seen") or now
         )
-        data["days_on_market"] = _days_between(started, now)
+        data["days_on_market"] = _days_between(started, seen_at)
         if (
             data.get("price_per_sqft") is None
             and data.get("price_amount")
@@ -417,11 +438,12 @@ class Store:
                 value = data.get(key)
                 columns.append(column)
                 values.append(json.dumps(value, ensure_ascii=False) if value else None)
+            first_seen = data.get("first_seen") or now
             columns.extend(["raw", "first_seen", "last_seen", "last_changed",
                             "first_price", "first_price_amount", "price_changes", "is_active"])
             values.extend([
                 json.dumps(data.get("raw"), ensure_ascii=False) if data.get("raw") else None,
-                now, now, now,
+                first_seen, seen_at, first_seen,
                 data.get("price"), data.get("price_amount"), 0, 1,
             ])
             placeholders = ",".join("?" for _ in columns)
@@ -453,7 +475,7 @@ class Store:
                     assignments.append(f"{column} = ?")
                     values.append(json.dumps(value, ensure_ascii=False))
             assignments.extend(["last_seen = ?", "is_active = 1", "delisted_at = NULL"])
-            values.append(now)
+            values.append(seen_at)
             if price_changed or status_changed:
                 assignments.append("last_changed = ?")
                 values.append(now)

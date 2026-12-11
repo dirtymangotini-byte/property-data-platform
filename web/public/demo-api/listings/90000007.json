@@ -1,0 +1,190 @@
+{
+  "listing_id": "90000007",
+  "url": "https://www.rightmove.co.uk/properties/90000007",
+  "channel": "buy",
+  "status": "under_offer",
+  "price": "£650,000",
+  "price_amount": 650000,
+  "display_address": "15 Larch Way, Colliers Wood, SW19 2GG",
+  "postcode": "SW19 2GG",
+  "outcode": "SW19",
+  "area": "Colliers Wood",
+  "property_type": "Terraced",
+  "bedrooms": 4,
+  "bathrooms": 2,
+  "receptions": 2,
+  "agent_name": "Larch Property (demo)",
+  "agent_company": "Larch Property (demo)",
+  "first_seen": "2026-07-30T08:45:00+00:00",
+  "last_seen": "2026-12-10T07:05:00+00:00",
+  "days_on_market": 132,
+  "size_sqft": 1420,
+  "size_sqm": 132,
+  "price_per_sqft": 457.75,
+  "price_change_count": 1,
+  "latitude": 51.4183,
+  "longitude": -0.1781,
+  "is_active": true,
+  "price_qualifier": null,
+  "price_period": null,
+  "title": "Four-bedroom terraced house",
+  "property_phrase": null,
+  "description": "A fictional four-bedroom house for the demo dataset.",
+  "key_features": [
+    "Four bedrooms",
+    "Close to the Northern line"
+  ],
+  "size_source": null,
+  "size_method": null,
+  "size_confidence": null,
+  "floorplan_rooms": [],
+  "tenure": "Freehold",
+  "lease_years_remaining": null,
+  "ground_rent": null,
+  "service_charge": null,
+  "council_tax_band": "E",
+  "epc_current": "D",
+  "epc_potential": "C",
+  "agent_address": "7 Demo Parade, Colliers Wood, SW19 1AA",
+  "agent_phone": "020 7946 0007",
+  "agent_branch_id": "demo-07",
+  "uk_country": null,
+  "country_code": null,
+  "first_visible_date": null,
+  "let_available_date": null,
+  "furnish_type": null,
+  "deposit": null,
+  "image_count": null,
+  "nearest_stations": [],
+  "tags": [],
+  "first_price": "£675,000",
+  "first_price_amount": 675000,
+  "last_changed": "2026-10-15T07:35:00+00:00",
+  "delisted_at": null,
+  "price_history": {
+    "prices": [
+      {
+        "date": "2026-07-30",
+        "observed_at": "2026-07-30T08:45:00+00:00",
+        "price": "£675,000",
+        "price_amount": 675000,
+        "event": "first_seen"
+      },
+      {
+        "date": "2026-10-15",
+        "observed_at": "2026-10-15T07:35:00+00:00",
+        "price": "£650,000",
+        "price_amount": 650000,
+        "event": "price_change"
+      }
+    ],
+    "price_changes": [
+      {
+        "date": "2026-10-15",
+        "observed_at": "2026-10-15T07:35:00+00:00",
+        "old_price": "£675,000",
+        "new_price": "£650,000",
+        "old_amount": 675000,
+        "new_amount": 650000,
+        "change_amount": -25000,
+        "percent": -3.7,
+        "direction": "cut"
+      }
+    ]
+  },
+  "yield": {
+    "available": true,
+    "reason": null,
+    "listing_id": "90000007",
+    "address": "15 Larch Way, Colliers Wood, SW19 2GG",
+    "area": "Colliers Wood",
+    "bedrooms": 4,
+    "channel": "buy",
+    "price": 650000,
+    "monthly_rent": 2500,
+    "annual_rent": 30000,
+    "gross_yield_pct": 4.62,
+    "annual_costs": 6000,
+    "net_annual_income": 24000,
+    "net_yield_pct": 3.69,
+    "rent": {
+      "area": "Colliers Wood",
+      "bedrooms": 4,
+      "monthly_rent": 2500,
+      "source": "rent table",
+      "note": "Planning assumptions for South London, December 2026. Rounded, not market data. Replace them with your own figures."
+    },
+    "costs": {
+      "operating": 6000,
+      "service_charge": 0,
+      "ground_rent": 0,
+      "total": 6000
+    },
+    "assumptions": {
+      "gross_yield": "annual rent / purchase price",
+      "net_yield": "(annual rent - annual costs) / purchase price",
+      "operating_costs": "20% of rent + service charge + ground rent",
+      "finance": "before mortgage payments and tax"
+    }
+  },
+  "deal": {
+    "purchase_price": 650000,
+    "stamp_duty": {
+      "price": 650000,
+      "additional_property": true,
+      "additional_property_applied": true,
+      "first_time_buyer": false,
+      "first_time_buyer_relief_applied": false,
+      "non_uk_resident": false,
+      "non_uk_resident_applied": false,
+      "surcharge_rate": 0.05,
+      "band_tax": 22500,
+      "surcharge": 32500,
+      "total": 55000,
+      "effective_rate_pct": 8.46,
+      "bands": [
+        {
+          "from": 0,
+          "to": 125000,
+          "rate": 0,
+          "taxable": 125000,
+          "tax": 0
+        },
+        {
+          "from": 125000,
+          "to": 250000,
+          "rate": 0.02,
+          "taxable": 125000,
+          "tax": 2500
+        },
+        {
+          "from": 250000,
+          "to": 925000,
+          "rate": 0.05,
+          "taxable": 400000,
+          "tax": 20000
+        }
+      ],
+      "relief_note": null,
+      "source": "GOV.UK residential SDLT rates and Budget 2026 Annex A; rates from 1 April 2025"
+    },
+    "refurb_cost": 0,
+    "cash_left_in": 705000,
+    "annual_rent": 30000,
+    "annual_costs": 6000,
+    "annual_profit": 24000,
+    "monthly_profit": 2000,
+    "gross_yield_pct": 4.62,
+    "net_yield_pct": 3.69,
+    "return_on_cash_pct": 3.4,
+    "assumptions": {
+      "cash_left_in": "purchase price + stamp duty + refurbishment",
+      "gross_yield": "annual rent / purchase price",
+      "net_yield": "(annual rent - annual costs) / purchase price",
+      "return_on_cash": "annual profit / cash left in",
+      "annual_costs": "provided total",
+      "finance": "cash purchase; no mortgage, refinance or sale modelled",
+      "tax": "before income tax"
+    }
+  }
+}

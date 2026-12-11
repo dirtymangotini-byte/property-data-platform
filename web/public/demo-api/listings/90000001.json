@@ -1,0 +1,203 @@
+{
+  "listing_id": "90000001",
+  "url": "https://www.rightmove.co.uk/properties/90000001",
+  "channel": "buy",
+  "status": "available",
+  "price": "£315,000",
+  "price_amount": 315000,
+  "display_address": "1 Alder Grove, Morden, SM4 5AA",
+  "postcode": "SM4 5AA",
+  "outcode": "SM4",
+  "area": "Morden",
+  "property_type": "Flat",
+  "bedrooms": 2,
+  "bathrooms": 1,
+  "receptions": 1,
+  "agent_name": "Alder & Finch (demo)",
+  "agent_company": "Alder & Finch (demo)",
+  "first_seen": "2026-09-12T08:10:00+00:00",
+  "last_seen": "2026-12-10T07:05:00+00:00",
+  "days_on_market": 88,
+  "size_sqft": 775,
+  "size_sqm": 72,
+  "price_per_sqft": 406.45,
+  "price_change_count": 1,
+  "latitude": 51.4015,
+  "longitude": -0.1945,
+  "is_active": true,
+  "price_qualifier": null,
+  "price_period": null,
+  "title": "Two-bedroom purpose-built flat",
+  "property_phrase": null,
+  "description": "A fictional two-bedroom flat used in the demo dataset.",
+  "key_features": [
+    "Private balcony",
+    "Close to Morden station"
+  ],
+  "size_source": null,
+  "size_method": null,
+  "size_confidence": null,
+  "floorplan_rooms": [
+    {
+      "name": "Living room",
+      "area_sqm": 18.4
+    },
+    {
+      "name": "Kitchen",
+      "area_sqm": 9.1
+    },
+    {
+      "name": "Bedroom 1",
+      "area_sqm": 12.6
+    }
+  ],
+  "tenure": "Leasehold",
+  "lease_years_remaining": 104,
+  "ground_rent": "£250 per year",
+  "service_charge": "£1,450 per year",
+  "council_tax_band": "C",
+  "epc_current": "C",
+  "epc_potential": "B",
+  "agent_address": "1 Demo Parade, Morden, SM4 1AA",
+  "agent_phone": "020 7946 0001",
+  "agent_branch_id": "demo-01",
+  "uk_country": null,
+  "country_code": null,
+  "first_visible_date": null,
+  "let_available_date": null,
+  "furnish_type": null,
+  "deposit": null,
+  "image_count": null,
+  "nearest_stations": [],
+  "tags": [],
+  "first_price": "£325,000",
+  "first_price_amount": 325000,
+  "last_changed": "2026-10-24T07:40:00+00:00",
+  "delisted_at": null,
+  "price_history": {
+    "prices": [
+      {
+        "date": "2026-09-12",
+        "observed_at": "2026-09-12T08:10:00+00:00",
+        "price": "£325,000",
+        "price_amount": 325000,
+        "event": "first_seen"
+      },
+      {
+        "date": "2026-10-24",
+        "observed_at": "2026-10-24T07:40:00+00:00",
+        "price": "£315,000",
+        "price_amount": 315000,
+        "event": "price_change"
+      }
+    ],
+    "price_changes": [
+      {
+        "date": "2026-10-24",
+        "observed_at": "2026-10-24T07:40:00+00:00",
+        "old_price": "£325,000",
+        "new_price": "£315,000",
+        "old_amount": 325000,
+        "new_amount": 315000,
+        "change_amount": -10000,
+        "percent": -3.08,
+        "direction": "cut"
+      }
+    ]
+  },
+  "yield": {
+    "available": true,
+    "reason": null,
+    "listing_id": "90000001",
+    "address": "1 Alder Grove, Morden, SM4 5AA",
+    "area": "Morden",
+    "bedrooms": 2,
+    "channel": "buy",
+    "price": 315000,
+    "monthly_rent": 1550,
+    "annual_rent": 18600,
+    "gross_yield_pct": 5.9,
+    "annual_costs": 5420,
+    "net_annual_income": 13180,
+    "net_yield_pct": 4.18,
+    "rent": {
+      "area": "Morden",
+      "bedrooms": 2,
+      "monthly_rent": 1550,
+      "source": "rent table",
+      "note": "Planning assumptions for South London, December 2026. Rounded, not market data. Replace them with your own figures."
+    },
+    "costs": {
+      "operating": 3720,
+      "service_charge": 1450,
+      "ground_rent": 250,
+      "total": 5420
+    },
+    "assumptions": {
+      "gross_yield": "annual rent / purchase price",
+      "net_yield": "(annual rent - annual costs) / purchase price",
+      "operating_costs": "20% of rent + service charge + ground rent",
+      "finance": "before mortgage payments and tax"
+    }
+  },
+  "deal": {
+    "purchase_price": 315000,
+    "stamp_duty": {
+      "price": 315000,
+      "additional_property": true,
+      "additional_property_applied": true,
+      "first_time_buyer": false,
+      "first_time_buyer_relief_applied": false,
+      "non_uk_resident": false,
+      "non_uk_resident_applied": false,
+      "surcharge_rate": 0.05,
+      "band_tax": 5750,
+      "surcharge": 15750,
+      "total": 21500,
+      "effective_rate_pct": 6.83,
+      "bands": [
+        {
+          "from": 0,
+          "to": 125000,
+          "rate": 0,
+          "taxable": 125000,
+          "tax": 0
+        },
+        {
+          "from": 125000,
+          "to": 250000,
+          "rate": 0.02,
+          "taxable": 125000,
+          "tax": 2500
+        },
+        {
+          "from": 250000,
+          "to": 925000,
+          "rate": 0.05,
+          "taxable": 65000,
+          "tax": 3250
+        }
+      ],
+      "relief_note": null,
+      "source": "GOV.UK residential SDLT rates and Budget 2026 Annex A; rates from 1 April 2025"
+    },
+    "refurb_cost": 0,
+    "cash_left_in": 336500,
+    "annual_rent": 18600,
+    "annual_costs": 5420,
+    "annual_profit": 13180,
+    "monthly_profit": 1098.33,
+    "gross_yield_pct": 5.9,
+    "net_yield_pct": 4.18,
+    "return_on_cash_pct": 3.92,
+    "assumptions": {
+      "cash_left_in": "purchase price + stamp duty + refurbishment",
+      "gross_yield": "annual rent / purchase price",
+      "net_yield": "(annual rent - annual costs) / purchase price",
+      "return_on_cash": "annual profit / cash left in",
+      "annual_costs": "provided total",
+      "finance": "cash purchase; no mortgage, refinance or sale modelled",
+      "tax": "before income tax"
+    }
+  }
+}

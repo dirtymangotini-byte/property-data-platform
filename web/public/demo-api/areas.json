@@ -1,0 +1,62 @@
+[
+  {
+    "area": "Morden",
+    "listings": 4,
+    "for_sale": 3,
+    "for_rent": 1,
+    "median_price": 475000,
+    "median_price_per_bed": 158333.33,
+    "price_cuts": 3,
+    "rent_cuts": 1,
+    "listings_with_price_cuts": 3,
+    "average_days_on_market": 94
+  },
+  {
+    "area": "Mitcham",
+    "listings": 1,
+    "for_sale": 1,
+    "for_rent": 0,
+    "median_price": 235000,
+    "median_price_per_bed": 235000,
+    "price_cuts": 0,
+    "rent_cuts": 0,
+    "listings_with_price_cuts": 0,
+    "average_days_on_market": 38
+  },
+  {
+    "area": "Raynes Park",
+    "listings": 1,
+    "for_sale": 1,
+    "for_rent": 0,
+    "median_price": 385000,
+    "median_price_per_bed": 192500,
+    "price_cuts": 0,
+    "rent_cuts": 0,
+    "listings_with_price_cuts": 0,
+    "average_days_on_market": 60
+  },
+  {
+    "area": "Colliers Wood",
+    "listings": 1,
+    "for_sale": 1,
+    "for_rent": 0,
+    "median_price": 650000,
+    "median_price_per_bed": 162500,
+    "price_cuts": 1,
+    "rent_cuts": 0,
+    "listings_with_price_cuts": 1,
+    "average_days_on_market": 132
+  },
+  {
+    "area": "Wimbledon",
+    "listings": 1,
+    "for_sale": 1,
+    "for_rent": 0,
+    "median_price": 295000,
+    "median_price_per_bed": 295000,
+    "price_cuts": 0,
+    "rent_cuts": 0,
+    "listings_with_price_cuts": 0,
+    "average_days_on_market": 37
+  }
+]

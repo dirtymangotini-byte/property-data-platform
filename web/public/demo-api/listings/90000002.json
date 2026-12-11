@@ -1,0 +1,210 @@
+{
+  "listing_id": "90000002",
+  "url": "https://www.rightmove.co.uk/properties/90000002",
+  "channel": "buy",
+  "status": "under_offer",
+  "price": "£475,000",
+  "price_amount": 475000,
+  "display_address": "4 Bramble Path, Morden, SM4 6BB",
+  "postcode": "SM4 6BB",
+  "outcode": "SM4",
+  "area": "Morden",
+  "property_type": "Terraced",
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "receptions": 2,
+  "agent_name": "Bramble Estates (demo)",
+  "agent_company": "Bramble Estates (demo)",
+  "first_seen": "2026-09-20T07:30:00+00:00",
+  "last_seen": "2026-12-10T07:05:00+00:00",
+  "days_on_market": 80,
+  "size_sqft": 1050,
+  "size_sqm": 97.5,
+  "price_per_sqft": 452.38,
+  "price_change_count": 1,
+  "latitude": 51.4032,
+  "longitude": -0.1912,
+  "is_active": true,
+  "price_qualifier": null,
+  "price_period": null,
+  "title": "Three-bedroom terraced house",
+  "property_phrase": null,
+  "description": "A fictional terraced house with a small garden.",
+  "key_features": [
+    "South-facing garden",
+    "Two bathrooms"
+  ],
+  "size_source": null,
+  "size_method": null,
+  "size_confidence": null,
+  "floorplan_rooms": [
+    {
+      "name": "Living room",
+      "area_sqm": 21.2
+    },
+    {
+      "name": "Kitchen / diner",
+      "area_sqm": 16.8
+    },
+    {
+      "name": "Bedroom 1",
+      "area_sqm": 14.1
+    }
+  ],
+  "tenure": "Freehold",
+  "lease_years_remaining": null,
+  "ground_rent": null,
+  "service_charge": null,
+  "council_tax_band": "D",
+  "epc_current": "D",
+  "epc_potential": "C",
+  "agent_address": "2 Demo Parade, Morden, SM4 1AA",
+  "agent_phone": "020 7946 0002",
+  "agent_branch_id": "demo-02",
+  "uk_country": null,
+  "country_code": null,
+  "first_visible_date": null,
+  "let_available_date": null,
+  "furnish_type": null,
+  "deposit": null,
+  "image_count": null,
+  "nearest_stations": [],
+  "tags": [],
+  "first_price": "£490,000",
+  "first_price_amount": 490000,
+  "last_changed": "2026-12-05T07:20:00+00:00",
+  "delisted_at": null,
+  "price_history": {
+    "prices": [
+      {
+        "date": "2026-09-20",
+        "observed_at": "2026-09-20T07:30:00+00:00",
+        "price": "£490,000",
+        "price_amount": 490000,
+        "event": "first_seen"
+      },
+      {
+        "date": "2026-11-18",
+        "observed_at": "2026-11-18T07:45:00+00:00",
+        "price": "£475,000",
+        "price_amount": 475000,
+        "event": "price_change"
+      },
+      {
+        "date": "2026-12-05",
+        "observed_at": "2026-12-05T07:20:00+00:00",
+        "price": "£475,000",
+        "price_amount": 475000,
+        "event": "status_change"
+      }
+    ],
+    "price_changes": [
+      {
+        "date": "2026-11-18",
+        "observed_at": "2026-11-18T07:45:00+00:00",
+        "old_price": "£490,000",
+        "new_price": "£475,000",
+        "old_amount": 490000,
+        "new_amount": 475000,
+        "change_amount": -15000,
+        "percent": -3.06,
+        "direction": "cut"
+      }
+    ]
+  },
+  "yield": {
+    "available": true,
+    "reason": null,
+    "listing_id": "90000002",
+    "address": "4 Bramble Path, Morden, SM4 6BB",
+    "area": "Morden",
+    "bedrooms": 3,
+    "channel": "buy",
+    "price": 475000,
+    "monthly_rent": 1950,
+    "annual_rent": 23400,
+    "gross_yield_pct": 4.93,
+    "annual_costs": 4680,
+    "net_annual_income": 18720,
+    "net_yield_pct": 3.94,
+    "rent": {
+      "area": "Morden",
+      "bedrooms": 3,
+      "monthly_rent": 1950,
+      "source": "rent table",
+      "note": "Planning assumptions for South London, December 2026. Rounded, not market data. Replace them with your own figures."
+    },
+    "costs": {
+      "operating": 4680,
+      "service_charge": 0,
+      "ground_rent": 0,
+      "total": 4680
+    },
+    "assumptions": {
+      "gross_yield": "annual rent / purchase price",
+      "net_yield": "(annual rent - annual costs) / purchase price",
+      "operating_costs": "20% of rent + service charge + ground rent",
+      "finance": "before mortgage payments and tax"
+    }
+  },
+  "deal": {
+    "purchase_price": 475000,
+    "stamp_duty": {
+      "price": 475000,
+      "additional_property": true,
+      "additional_property_applied": true,
+      "first_time_buyer": false,
+      "first_time_buyer_relief_applied": false,
+      "non_uk_resident": false,
+      "non_uk_resident_applied": false,
+      "surcharge_rate": 0.05,
+      "band_tax": 13750,
+      "surcharge": 23750,
+      "total": 37500,
+      "effective_rate_pct": 7.89,
+      "bands": [
+        {
+          "from": 0,
+          "to": 125000,
+          "rate": 0,
+          "taxable": 125000,
+          "tax": 0
+        },
+        {
+          "from": 125000,
+          "to": 250000,
+          "rate": 0.02,
+          "taxable": 125000,
+          "tax": 2500
+        },
+        {
+          "from": 250000,
+          "to": 925000,
+          "rate": 0.05,
+          "taxable": 225000,
+          "tax": 11250
+        }
+      ],
+      "relief_note": null,
+      "source": "GOV.UK residential SDLT rates and Budget 2026 Annex A; rates from 1 April 2025"
+    },
+    "refurb_cost": 0,
+    "cash_left_in": 512500,
+    "annual_rent": 23400,
+    "annual_costs": 4680,
+    "annual_profit": 18720,
+    "monthly_profit": 1560,
+    "gross_yield_pct": 4.93,
+    "net_yield_pct": 3.94,
+    "return_on_cash_pct": 3.65,
+    "assumptions": {
+      "cash_left_in": "purchase price + stamp duty + refurbishment",
+      "gross_yield": "annual rent / purchase price",
+      "net_yield": "(annual rent - annual costs) / purchase price",
+      "return_on_cash": "annual profit / cash left in",
+      "annual_costs": "provided total",
+      "finance": "cash purchase; no mortgage, refinance or sale modelled",
+      "tax": "before income tax"
+    }
+  }
+}

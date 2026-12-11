@@ -1,0 +1,171 @@
+{
+  "listing_id": "90000005",
+  "url": "https://www.rightmove.co.uk/properties/90000005",
+  "channel": "buy",
+  "status": "available",
+  "price": "£385,000",
+  "price_amount": 385000,
+  "display_address": "21 Hawthorn Rise, Raynes Park, SW20 8EE",
+  "postcode": "SW20 8EE",
+  "outcode": "SW20",
+  "area": "Raynes Park",
+  "property_type": "Flat",
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "receptions": 1,
+  "agent_name": "Hawthorn Residential (demo)",
+  "agent_company": "Hawthorn Residential (demo)",
+  "first_seen": "2026-10-10T08:25:00+00:00",
+  "last_seen": "2026-12-10T07:05:00+00:00",
+  "days_on_market": 60,
+  "size_sqft": 850,
+  "size_sqm": 79,
+  "price_per_sqft": 452.94,
+  "price_change_count": 0,
+  "latitude": 51.4102,
+  "longitude": -0.2354,
+  "is_active": true,
+  "price_qualifier": null,
+  "price_period": null,
+  "title": "Two-bedroom flat with two bathrooms",
+  "property_phrase": null,
+  "description": "A fictional two-bedroom flat close to the station.",
+  "key_features": [
+    "En-suite",
+    "Lift access"
+  ],
+  "size_source": null,
+  "size_method": null,
+  "size_confidence": null,
+  "floorplan_rooms": [],
+  "tenure": "Leasehold",
+  "lease_years_remaining": 121,
+  "ground_rent": null,
+  "service_charge": "£1,900 per year",
+  "council_tax_band": "C",
+  "epc_current": "B",
+  "epc_potential": "B",
+  "agent_address": "5 Demo Parade, Raynes Park, SW20 1AA",
+  "agent_phone": "020 7946 0005",
+  "agent_branch_id": "demo-05",
+  "uk_country": null,
+  "country_code": null,
+  "first_visible_date": null,
+  "let_available_date": null,
+  "furnish_type": null,
+  "deposit": null,
+  "image_count": null,
+  "nearest_stations": [],
+  "tags": [],
+  "first_price": "£385,000",
+  "first_price_amount": 385000,
+  "last_changed": "2026-10-10T08:25:00+00:00",
+  "delisted_at": null,
+  "price_history": {
+    "prices": [
+      {
+        "date": "2026-10-10",
+        "observed_at": "2026-10-10T08:25:00+00:00",
+        "price": "£385,000",
+        "price_amount": 385000,
+        "event": "first_seen"
+      }
+    ],
+    "price_changes": []
+  },
+  "yield": {
+    "available": true,
+    "reason": null,
+    "listing_id": "90000005",
+    "address": "21 Hawthorn Rise, Raynes Park, SW20 8EE",
+    "area": "Raynes Park",
+    "bedrooms": 2,
+    "channel": "buy",
+    "price": 385000,
+    "monthly_rent": 1700,
+    "annual_rent": 20400,
+    "gross_yield_pct": 5.3,
+    "annual_costs": 5980,
+    "net_annual_income": 14420,
+    "net_yield_pct": 3.75,
+    "rent": {
+      "area": "Raynes Park",
+      "bedrooms": 2,
+      "monthly_rent": 1700,
+      "source": "rent table",
+      "note": "Planning assumptions for South London, December 2026. Rounded, not market data. Replace them with your own figures."
+    },
+    "costs": {
+      "operating": 4080,
+      "service_charge": 1900,
+      "ground_rent": 0,
+      "total": 5980
+    },
+    "assumptions": {
+      "gross_yield": "annual rent / purchase price",
+      "net_yield": "(annual rent - annual costs) / purchase price",
+      "operating_costs": "20% of rent + service charge + ground rent",
+      "finance": "before mortgage payments and tax"
+    }
+  },
+  "deal": {
+    "purchase_price": 385000,
+    "stamp_duty": {
+      "price": 385000,
+      "additional_property": true,
+      "additional_property_applied": true,
+      "first_time_buyer": false,
+      "first_time_buyer_relief_applied": false,
+      "non_uk_resident": false,
+      "non_uk_resident_applied": false,
+      "surcharge_rate": 0.05,
+      "band_tax": 9250,
+      "surcharge": 19250,
+      "total": 28500,
+      "effective_rate_pct": 7.4,
+      "bands": [
+        {
+          "from": 0,
+          "to": 125000,
+          "rate": 0,
+          "taxable": 125000,
+          "tax": 0
+        },
+        {
+          "from": 125000,
+          "to": 250000,
+          "rate": 0.02,
+          "taxable": 125000,
+          "tax": 2500
+        },
+        {
+          "from": 250000,
+          "to": 925000,
+          "rate": 0.05,
+          "taxable": 135000,
+          "tax": 6750
+        }
+      ],
+      "relief_note": null,
+      "source": "GOV.UK residential SDLT rates and Budget 2026 Annex A; rates from 1 April 2025"
+    },
+    "refurb_cost": 0,
+    "cash_left_in": 413500,
+    "annual_rent": 20400,
+    "annual_costs": 5980,
+    "annual_profit": 14420,
+    "monthly_profit": 1201.67,
+    "gross_yield_pct": 5.3,
+    "net_yield_pct": 3.75,
+    "return_on_cash_pct": 3.49,
+    "assumptions": {
+      "cash_left_in": "purchase price + stamp duty + refurbishment",
+      "gross_yield": "annual rent / purchase price",
+      "net_yield": "(annual rent - annual costs) / purchase price",
+      "return_on_cash": "annual profit / cash left in",
+      "annual_costs": "provided total",
+      "finance": "cash purchase; no mortgage, refinance or sale modelled",
+      "tax": "before income tax"
+    }
+  }
+}
