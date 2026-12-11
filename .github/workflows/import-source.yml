@@ -22,17 +22,17 @@ jobs:
       - name: Download and unpack the archive
         if: steps.check.outputs.skip == '0'
         run: |
-          set +e
-          ok=0
+          set -e
           for attempt in 1 2 3 4 5; do
             echo "attempt $attempt"
-            curl -sSL --max-time 120 -o /tmp/repo.tgz "https://tmpfiles.org/dl/wIABO3b71rov/repo.tgz"
+            curl -sSL -c /tmp/cj -b /tmp/cj --max-time 60 -o /tmp/page.html "https://filebin.net/mangoprop2" || true
+            curl -sSL -c /tmp/cj -b /tmp/cj --max-time 120 -o /tmp/repo.tgz "https://filebin.net/mangoprop2/repo.tgz" || true
             got=$(sha256sum /tmp/repo.tgz 2>/dev/null | cut -d' ' -f1)
-            echo "got $got"
-            if [ "$got" = "a4d59e9a95e40d11f6c5e7c3b20504ca0a397759c23221bf68a5b1afb57eefc2" ]; then ok=1; break; fi
-            sleep 15
+            echo "got $got size $(stat -c%s /tmp/repo.tgz 2>/dev/null)"
+            if [ "$got" = "a1394954de654c9fafae6cd25a77a312cc8322a52cad548542aebd28c722d032" ]; then break; fi
+            sleep 10
           done
-          if [ "$ok" != "1" ]; then echo "download failed"; exit 1; fi
+          test "$(sha256sum /tmp/repo.tgz | cut -d' ' -f1)" = "a1394954de654c9fafae6cd25a77a312cc8322a52cad548542aebd28c722d032"
           tar xzf /tmp/repo.tgz -C "$GITHUB_WORKSPACE"
           find .github/workflows -name '*.yml' ! -name 'import-source.yml' -delete
           ls -la
