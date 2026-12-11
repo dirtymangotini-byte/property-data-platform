@@ -1,0 +1,157 @@
+# Flip search — London (south London, around Morden).
+#
+#   python -m rightmove hunt --criteria search_criteria_flip_london.yaml --out reports/london
+#
+# Buy side only. This file hunts tired stock to refurbish and resell, not a home
+# to live in. The research behind every phrase and price is in docs/flip-search.md.
+#
+# Two rules shape the file:
+#
+#   1. Rightmove's keyword box ranks a search; it does not remove listings that
+#      do not contain the words. The hard filter is `must_have_keywords`, which
+#      this tool matches against the title, features, description and address
+#      after it has read the listing page.
+#   2. `must_have_keywords` is an AND list, so one phrase per search. That is why
+#      "modernisation" and "updating" are separate searches: a listing usually
+#      says one or the other, never both.
+#
+# Price ceilings are the top of the "worth a look" band, not a target. At asking
+# prices the deal maths is negative; see "The money" in docs/flip-search.md
+# before you offer.
+
+searches:
+  # --- the buy zone: south London, 5 miles around Morden ------------------
+  - name: "London — near Morden (SM4 5mi): needs modernisation"
+    location: "SM4"
+    radius: 5
+    channel: buy
+    min_price: 250000
+    max_price: 475000
+    min_bedrooms: 3
+    max_bedrooms: 4
+    property_types: [terraced, semi-detached, bungalow]
+    keywords: "modernisation"
+    must_have_keywords: ["modernisation"]
+    exclude_keywords:
+      - "shared ownership"
+      - "retirement"
+      - "sheltered"
+      - "over 55"
+      - "park home"
+      - "new build"
+      - "new home"
+      - "help to buy"
+      - "tenanted"
+      - "sitting tenant"
+      - "part exchange"
+      - "ground rent investment"
+    max_pages: 2
+    details: true
+
+  - name: "London — near Morden (SM4 5mi): needs updating"
+    location: "SM4"
+    radius: 5
+    channel: buy
+    min_price: 250000
+    max_price: 475000
+    min_bedrooms: 3
+    max_bedrooms: 4
+    property_types: [terraced, semi-detached, bungalow]
+    keywords: "updating"
+    must_have_keywords: ["updating"]
+    exclude_keywords:
+      - "shared ownership"
+      - "retirement"
+      - "sheltered"
+      - "over 55"
+      - "park home"
+      - "new build"
+      - "new home"
+      - "help to buy"
+      - "tenanted"
+      - "sitting tenant"
+      - "part exchange"
+      - "ground rent investment"
+    max_pages: 2
+    details: true
+
+  # --- forced and semi-forced sales across London -------------------------
+  # These searches are London-wide on purpose: the cheap stock is usually in a
+  # cheaper borough, not in SM4. Widen or narrow with `radius` on a postcode.
+  - name: "London — probate sale"
+    location: "London"
+    channel: buy
+    min_price: 200000
+    max_price: 500000
+    min_bedrooms: 2
+    max_bedrooms: 4
+    property_types: [terraced, semi-detached, bungalow, flat]
+    keywords: "probate"
+    must_have_keywords: ["probate"]
+    exclude_keywords:
+      - "shared ownership"
+      - "retirement"
+      - "sheltered"
+      - "over 55"
+      - "park home"
+      - "new build"
+      - "help to buy"
+      - "tenanted"
+      - "ground rent investment"
+    max_pages: 2
+    details: true
+
+  - name: "London — cash buyers only"
+    location: "London"
+    channel: buy
+    min_price: 200000
+    max_price: 500000
+    min_bedrooms: 2
+    max_bedrooms: 4
+    property_types: [terraced, semi-detached, bungalow, flat]
+    keywords: "cash buyers"
+    must_have_keywords: ["cash buyers"]
+    exclude_keywords:
+      - "shared ownership"
+      - "retirement"
+      - "park home"
+      - "new build"
+      - "ground rent investment"
+    max_pages: 2
+    details: true
+
+  - name: "London — auction lots"
+    location: "London"
+    channel: buy
+    min_price: 150000
+    max_price: 500000
+    min_bedrooms: 2
+    max_bedrooms: 4
+    property_types: [terraced, semi-detached, bungalow]
+    keywords: "auction"
+    must_have_keywords: ["auction"]
+    exclude_keywords:
+      - "shared ownership"
+      - "park home"
+      - "ground rent investment"
+    max_pages: 2
+    details: true
+
+  - name: "London — refurbishment project"
+    location: "London"
+    channel: buy
+    min_price: 200000
+    max_price: 500000
+    min_bedrooms: 2
+    max_bedrooms: 4
+    property_types: [terraced, semi-detached, bungalow]
+    keywords: "refurbishment"
+    must_have_keywords: ["refurbishment"]
+    exclude_keywords:
+      - "shared ownership"
+      - "retirement"
+      - "park home"
+      - "new build"
+      - "ground rent investment"
+    max_pages: 1
+    details: true

@@ -1,0 +1,201 @@
+# Flip search — Southend-on-Sea (SS0-SS3).
+#
+#   python -m rightmove hunt --criteria search_criteria_flip_southend.yaml --out reports/southend
+#
+# Buy side only. Same rules as the London file:
+#   * Rightmove's keyword box ranks results; `must_have_keywords` is the real
+#     filter, applied after the listing page is read.
+#   * `must_have_keywords` is an AND list, so one phrase per search.
+#
+# One search per outcode, because the town is uneven: SS0 (Westcliff, Chalkwell)
+# and SS2 (Prittlewell, Southchurch) are the flip pockets, SS3 (Shoeburyness) is
+# the value end, and SS1 is mostly flats plus the expensive Thorpe Bay.
+# See docs/flip-search.md.
+
+searches:
+  - name: "Southend — SS0 Westcliff & Chalkwell: needs modernisation"
+    location: "SS0"
+    channel: buy
+    min_price: 180000
+    max_price: 325000
+    min_bedrooms: 3
+    max_bedrooms: 4
+    property_types: [terraced, semi-detached, bungalow]
+    keywords: "modernisation"
+    must_have_keywords: ["modernisation"]
+    exclude_keywords:
+      - "shared ownership"
+      - "retirement"
+      - "sheltered"
+      - "over 55"
+      - "park home"
+      - "new build"
+      - "new home"
+      - "help to buy"
+      - "tenanted"
+      - "sitting tenant"
+      - "part exchange"
+      - "ground rent investment"
+    max_pages: 2
+    details: true
+
+  - name: "Southend — SS1 central: needs modernisation"
+    location: "SS1"
+    channel: buy
+    min_price: 180000
+    max_price: 325000
+    min_bedrooms: 3
+    max_bedrooms: 4
+    property_types: [terraced, semi-detached]
+    keywords: "modernisation"
+    must_have_keywords: ["modernisation"]
+    exclude_keywords:
+      - "shared ownership"
+      - "retirement"
+      - "sheltered"
+      - "over 55"
+      - "park home"
+      - "new build"
+      - "new home"
+      - "help to buy"
+      - "tenanted"
+      - "sitting tenant"
+      - "part exchange"
+      - "ground rent investment"
+    max_pages: 2
+    details: true
+
+  - name: "Southend — SS2 Prittlewell & Southchurch: needs modernisation"
+    location: "SS2"
+    channel: buy
+    min_price: 180000
+    max_price: 325000
+    min_bedrooms: 3
+    max_bedrooms: 4
+    property_types: [terraced, semi-detached, bungalow]
+    keywords: "modernisation"
+    must_have_keywords: ["modernisation"]
+    exclude_keywords:
+      - "shared ownership"
+      - "retirement"
+      - "sheltered"
+      - "over 55"
+      - "park home"
+      - "new build"
+      - "new home"
+      - "help to buy"
+      - "tenanted"
+      - "sitting tenant"
+      - "part exchange"
+      - "ground rent investment"
+    max_pages: 2
+    details: true
+
+  - name: "Southend — SS3 Shoeburyness: needs modernisation"
+    location: "SS3"
+    channel: buy
+    min_price: 180000
+    max_price: 325000
+    min_bedrooms: 3
+    max_bedrooms: 4
+    property_types: [terraced, semi-detached, bungalow]
+    keywords: "modernisation"
+    must_have_keywords: ["modernisation"]
+    exclude_keywords:
+      - "shared ownership"
+      - "retirement"
+      - "sheltered"
+      - "over 55"
+      - "park home"
+      - "new build"
+      - "new home"
+      - "help to buy"
+      - "tenanted"
+      - "sitting tenant"
+      - "part exchange"
+      - "ground rent investment"
+    max_pages: 2
+    details: true
+
+  - name: "Southend — needs updating (all SS postcodes)"
+    location: "Southend-on-Sea"
+    radius: 7
+    channel: buy
+    min_price: 180000
+    max_price: 325000
+    min_bedrooms: 3
+    max_bedrooms: 4
+    property_types: [terraced, semi-detached, bungalow]
+    keywords: "updating"
+    must_have_keywords: ["updating"]
+    exclude_keywords:
+      - "shared ownership"
+      - "retirement"
+      - "sheltered"
+      - "over 55"
+      - "park home"
+      - "new build"
+      - "new home"
+      - "help to buy"
+      - "tenanted"
+      - "sitting tenant"
+      - "part exchange"
+      - "ground rent investment"
+    max_pages: 2
+    details: true
+
+  - name: "Southend — auction lots"
+    location: "Southend-on-Sea"
+    radius: 7
+    channel: buy
+    min_price: 100000
+    max_price: 325000
+    min_bedrooms: 2
+    max_bedrooms: 4
+    property_types: [terraced, semi-detached, bungalow, flat]
+    keywords: "auction"
+    must_have_keywords: ["auction"]
+    exclude_keywords:
+      - "shared ownership"
+      - "park home"
+      - "ground rent investment"
+    max_pages: 2
+    details: true
+
+  - name: "Southend — probate sale"
+    location: "Southend-on-Sea"
+    radius: 7
+    channel: buy
+    min_price: 150000
+    max_price: 325000
+    min_bedrooms: 2
+    max_bedrooms: 4
+    property_types: [terraced, semi-detached, bungalow, flat]
+    keywords: "probate"
+    must_have_keywords: ["probate"]
+    exclude_keywords:
+      - "shared ownership"
+      - "retirement"
+      - "park home"
+      - "new build"
+      - "ground rent investment"
+    max_pages: 1
+    details: true
+
+  - name: "Southend — cash buyers only"
+    location: "Southend-on-Sea"
+    radius: 7
+    channel: buy
+    min_price: 100000
+    max_price: 325000
+    min_bedrooms: 2
+    max_bedrooms: 4
+    property_types: [terraced, semi-detached, bungalow, flat]
+    keywords: "cash buyers"
+    must_have_keywords: ["cash buyers"]
+    exclude_keywords:
+      - "shared ownership"
+      - "park home"
+      - "ground rent investment"
+    max_pages: 1
+    details: true

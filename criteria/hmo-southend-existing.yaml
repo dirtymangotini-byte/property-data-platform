@@ -1,0 +1,42 @@
+# HMO hunt: Southend-on-Sea — existing HMO houses for sale.
+#
+# Southend has no Article 4 direction for C3 -> C4 (checked 11 Dec 2026), so a
+# small HMO is still permitted development there. Only mandatory HMO licensing
+# applies (5+ occupants, 2+ households). That makes Southend the simpler of the
+# two areas for a conversion, and existing HMO stock is common: agents such as
+# Gilbert & Rose, Chiddicks Homes and Peak Property list licensed HMOs openly.
+#
+# The URLs use `sortType=18` (keyword-match) so `keywords=hmo` actually ranks
+# HMO listings first; the default sort is newest-first and ignores the keyword.
+#
+# Results on 11 December 2026: the town-wide 5+ bedroom HMO search returned
+# 46 listings (guide prices seen: £340,000 to £700,000); Westcliff SS0 returned
+# 38.
+#
+# Run:
+#   python -m rightmove hunt --criteria criteria/hmo-southend-existing.yaml --out reports/hmo
+
+searches:
+  - name: "Southend-on-Sea - existing HMO"
+    url: >-
+      https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=REGION%5E1232&index=0&channel=RES_BUY&viewType=LIST&sortType=18&minBedrooms=5&propertyTypes=terraced%2Csemi-detached%2Cdetached&keywords=hmo&includeSSTC=true&areaSizeUnit=sqft&currencyCode=GBP&isFetching=false
+    must_have_keywords: ["hmo"]
+    exclude_keywords: ["shared ownership", "retirement", "sheltered"]
+    max_pages: 2
+    details: true
+
+  - name: "Westcliff SS0 - existing HMO near the hospital"
+    url: >-
+      https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=OUTCODE%5E2456&index=0&channel=RES_BUY&viewType=LIST&sortType=18&minBedrooms=5&propertyTypes=terraced%2Csemi-detached%2Cdetached&keywords=hmo&includeSSTC=true&areaSizeUnit=sqft&currencyCode=GBP&isFetching=false
+    must_have_keywords: ["hmo"]
+    exclude_keywords: ["shared ownership", "retirement", "sheltered"]
+    max_pages: 2
+    details: true
+
+  - name: "Southend-on-Sea - house of multiple occupation"
+    url: >-
+      https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=REGION%5E1232&index=0&channel=RES_BUY&viewType=LIST&sortType=18&minBedrooms=5&propertyTypes=terraced%2Csemi-detached%2Cdetached&keywords=house%20of%20multiple%20occupation&includeSSTC=true&areaSizeUnit=sqft&currencyCode=GBP&isFetching=false
+    must_have_keywords: ["multiple occupation"]
+    exclude_keywords: ["shared ownership", "retirement", "sheltered"]
+    max_pages: 2
+    details: true

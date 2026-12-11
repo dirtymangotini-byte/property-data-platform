@@ -1,0 +1,61 @@
+# ---------------------------------------------------------------------------
+# Credentials and local configuration - never publish
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+cookies*.txt
+secrets*.json
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+.venv/
+.venv*/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---------------------------------------------------------------------------
+# Scraped data, caches and stored listings - never publish
+# ---------------------------------------------------------------------------
+data/
+cache/
+/corpus/
+*.sqlite3
+*.sqlite3-*
+*.db
+
+# ---------------------------------------------------------------------------
+# Exports and logs
+# ---------------------------------------------------------------------------
+exports/
+out/
+/reports/
+/*.csv
+/*.json
+/*.geojson
+*.log
+
+# Real captured pages belong in tests/corpus/ locally, not in git
+tests/corpus/*
+!tests/corpus/.gitkeep
+
+# ---------------------------------------------------------------------------
+# OS / editor
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,64 @@
+# HMO hunt: Merton — existing HMO houses for sale.
+#
+# Why these searches: Merton is where the owner lives, and Merton has had a
+# borough-wide Article 4 direction removing the C3 -> C4 permitted development
+# right (7 wards from 17 Nov 2022, the other 13 wards from 24 Mar 2026). An
+# existing, licensed HMO (C4 or sui generis) is therefore the cleanest way into
+# the borough: the use already exists, so no new planning permission is needed.
+#
+# How the search works: Rightmove has no "HMO" property type. `keywords=hmo` in
+# the URL only ranks HMO listings to the top of the page, and only with
+# `sortType=18` (the keyword-match sort). The default `sortType=6` is
+# newest-first and ignores the keyword. `must_have_keywords` below is the real
+# filter: a listing is reported only when its title, features or description
+# says "HMO".
+#
+# All three searches below were run on 11 December 2026 and returned listings:
+#   SM4 (Morden)                     12 listings, 5+ bedrooms
+#   SW19 (South Wimbledon/Wimbledon) 133 listings, 5+ bedrooms
+#   CR4 (Colliers Wood/Mitcham)       10 listings, 5+ bedrooms
+# A real run of the SM4 search kept 2 of the 12 as HMOs (Maycross Avenue,
+# 8 bed, £900,000; Neath Gardens, 5 bed, £550,000). With sortType=18 those two
+# are the first two results; with sortType=6 they came fifth and sixth.
+#
+# Run:
+#   python -m rightmove hunt --criteria criteria/hmo-merton-existing.yaml --out reports/hmo
+#
+# A licence is needed at 5+ occupants in 2+ households, which is usually a
+# 5-bedroom house or a 4-bedroom house with a converted living room. Set
+# min_bedrooms lower (in the URL) if you want to see those too.
+
+searches:
+  - name: "Morden SM4 - existing HMO"
+    url: >-
+      https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=OUTCODE%5E2388&index=0&channel=RES_BUY&viewType=LIST&sortType=18&minBedrooms=5&propertyTypes=terraced%2Csemi-detached%2Cdetached&keywords=hmo&includeSSTC=true&areaSizeUnit=sqft&currencyCode=GBP&isFetching=false
+    must_have_keywords: ["hmo"]
+    exclude_keywords: ["shared ownership", "retirement", "sheltered"]
+    max_pages: 1
+    details: true
+
+  - name: "South Wimbledon and Wimbledon SW19 - existing HMO"
+    url: >-
+      https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=OUTCODE%5E2505&index=0&channel=RES_BUY&viewType=LIST&sortType=18&minBedrooms=5&propertyTypes=terraced%2Csemi-detached%2Cdetached&keywords=hmo&includeSSTC=true&areaSizeUnit=sqft&currencyCode=GBP&isFetching=false
+    must_have_keywords: ["hmo"]
+    exclude_keywords: ["shared ownership", "retirement", "sheltered"]
+    max_pages: 2
+    details: true
+
+  - name: "Colliers Wood and Mitcham CR4 - existing HMO"
+    url: >-
+      https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=OUTCODE%5E526&index=0&channel=RES_BUY&viewType=LIST&sortType=18&minBedrooms=5&propertyTypes=terraced%2Csemi-detached%2Cdetached&keywords=hmo&includeSSTC=true&areaSizeUnit=sqft&currencyCode=GBP&isFetching=false
+    must_have_keywords: ["hmo"]
+    exclude_keywords: ["shared ownership", "retirement", "sheltered"]
+    max_pages: 2
+    details: true
+
+  # Some agents write the words out in full instead of "HMO". Same borough,
+  # wider net; the must-have keyword keeps it honest.
+  - name: "Merton borough - house of multiple occupation"
+    url: >-
+      https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=REGION%5E61414&index=0&channel=RES_BUY&viewType=LIST&sortType=18&minBedrooms=5&propertyTypes=terraced%2Csemi-detached%2Cdetached&keywords=house%20of%20multiple%20occupation&includeSSTC=true&areaSizeUnit=sqft&currencyCode=GBP&isFetching=false
+    must_have_keywords: ["house of multiple occupation", "multiple occupation"]
+    exclude_keywords: ["shared ownership", "retirement", "sheltered"]
+    max_pages: 2
+    details: true

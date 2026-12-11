@@ -1,0 +1,43 @@
+# Flat-hunting criteria for `rightmove hunt`.
+#
+# Every scheduled or manual run reads this file, searches Rightmove, stores what
+# it sees in data/rightmove.sqlite3 and reports only listings that are new or
+# have changed price/status since the previous run.
+#
+# Replace the example below with Mango's real searches. Both a place name and a
+# full Rightmove results URL work:
+#
+#   location: "Bristol"          # a place, postcode or outcode
+#   url: "https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=..."
+#
+# A `url` is best: copy it from Rightmove's results page and it carries the
+# location identifier and every filter you set in the browser. Explicit keys in
+# this file override the URL's own filters.
+#
+# Matching rules (applied after the search):
+#   property_types         flat, apartment, terraced, semi, detached, bungalow
+#   must_have_keywords     every word must appear in the title, features,
+#                          description, address or tags
+#   exclude_keywords       reject the listing if any word appears
+#   min_price/max_price    monthly rent for `channel: rent`, sale price otherwise
+#   bedrooms               unknown values never satisfy a bound
+
+searches:
+  - name: "Bristol flats (example - replace me)"
+    location: "Bristol"
+    channel: buy
+    max_pages: 1
+    min_price: 150000
+    max_price: 325000
+    min_bedrooms: 2
+    property_types: [flat]
+    exclude_keywords: ["shared ownership", "retirement"]
+    details: true
+
+  # Example of a URL-based search. Uncomment, paste your own results URL and
+  # adjust the keywords; nothing else is needed.
+  #
+  # - name: "Bristol rentals"
+  #   url: "https://www.rightmove.co.uk/property-to-rent/find.html?locationIdentifier=REGION%5E219&minPrice=1200&maxPrice=1600&minBedrooms=2&propertyTypes=f"
+  #   must_have_keywords: ["balcony"]
+  #   max_pages: 2

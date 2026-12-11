@@ -1,0 +1,2 @@
+Drop a capture here (rightmove scrape "Bristol" --capture tests/corpus) and
+tests/test_corpus.py will replay it against the parsers.

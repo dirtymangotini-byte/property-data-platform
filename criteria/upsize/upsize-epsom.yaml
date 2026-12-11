@@ -1,0 +1,47 @@
+# Upsize hunt: Epsom and Ewell (KT17, KT18), 4+ bedroom houses.
+#
+# Target: the owner's move from a 3-bed house in Morden SM4 to a 4-5 bed house
+# with a garden, garage and driveway, for no more than about £1.5m.
+#
+# Why Epsom is search 4 of the shortlist: the best roads hold 5-bed detached
+# houses in exactly this budget. Sold prices: 10 Woodcote Park Road,
+# £1,400,000 on 25 Nov 2025, 3 Longdown Road, £1,350,000 on 7 Jan 2026, and
+# 14A St Martins Avenue, £1,350,000 on 4 Dec 2025. Houses are usually larger
+# and the plots deeper than in Cheam, and the A24 to Morden is about 6.3 miles.
+#
+# The trade-off is the train: Epsom to London Waterloo is about 36 minutes and
+# the station is in fare zone 6, so the commute is slower than New Malden or
+# Cheam.
+#
+# KT18 covers Epsom town and the Woodcote Park roads; KT17 covers Epsom, Ewell
+# and Ewell Village. Two searches, 1 mile radius each, keep the results inside
+# those built-up areas and out of the green belt.
+#
+# £1,550,000 is the ceiling: £1.5m plus a small margin for negotiation.
+#
+# First run on 11 December 2026 (page 1 of each search): 36 listings across
+# KT18 and KT17, 4+ bedrooms, detached or semi, up to £1.55m.
+#
+# Run:
+#   python -m rightmove hunt --criteria criteria/upsize/upsize-epsom.yaml --out reports/upsize
+
+searches:
+  - name: "Epsom KT18 - 4+ bed detached or semi"
+    url: >-
+      https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=OUTCODE%5E1293&index=0&channel=RES_BUY&viewType=LIST&sortType=6&minBedrooms=4&maxPrice=1550000&radius=1.0&propertyTypes=detached%2Csemi-detached&includeSSTC=true&areaSizeUnit=sqft&currencyCode=GBP&isFetching=false
+    min_price: 950000
+    max_price: 1550000
+    property_types: [detached, semi]
+    exclude_keywords: ["shared ownership", "retirement", "sheltered", "over 55", "over 60", "park home"]
+    max_pages: 2
+    details: true
+
+  - name: "Epsom and Ewell KT17 - 4+ bed detached or semi"
+    url: >-
+      https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=OUTCODE%5E1292&index=0&channel=RES_BUY&viewType=LIST&sortType=6&minBedrooms=4&maxPrice=1550000&radius=1.0&propertyTypes=detached%2Csemi-detached&includeSSTC=true&areaSizeUnit=sqft&currencyCode=GBP&isFetching=false
+    min_price: 900000
+    max_price: 1550000
+    property_types: [detached, semi]
+    exclude_keywords: ["shared ownership", "retirement", "sheltered", "over 55", "over 60", "park home"]
+    max_pages: 2
+    details: true

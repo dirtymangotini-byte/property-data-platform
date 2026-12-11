@@ -1,0 +1,41 @@
+# HMO hunt: south London, near Tube stations — houses to convert.
+#
+# Same three outcodes as hmo-south-london-existing.yaml, but sized for a
+# conversion instead of an existing HMO. A 4-bedroom Victorian terrace is the
+# usual starting point for a 5-6 room HMO.
+#
+# Planning check before you offer — these boroughs treat C3 -> C4 differently:
+#   Wandsworth (SW17, SW12)  no C3->C4 Article 4 in force, so permitted
+#                            development still applies
+#                            https://www.wandsworth.gov.uk/article4
+#   Southwark (SE1)          check the current position with the council
+#   Lambeth (parts of SW12)  Article 4 in Streatham Common & Vale and
+#                            Streatham St Leonard's wards from 11 Aug 2025
+#                            https://www.lambeth.gov.uk/planning-building-control/planning-policy-guidance/article-4-directions
+#
+# Results on 11 December 2026: SW17 126, SW12 83, SE1 20 (4+ bedrooms).
+#
+# Run:
+#   python -m rightmove hunt --criteria criteria/hmo-south-london-conversion.yaml --out reports/hmo
+
+searches:
+  - name: "Tooting Broadway SW17 - 4+ bedroom houses to convert"
+    url: >-
+      https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=OUTCODE%5E2503&index=0&channel=RES_BUY&viewType=LIST&sortType=6&minBedrooms=4&propertyTypes=terraced%2Csemi-detached%2Cdetached&includeSSTC=true&areaSizeUnit=sqft&currencyCode=GBP&isFetching=false
+    exclude_keywords: ["shared ownership", "retirement", "sheltered", "over 55", "over 60", "park home"]
+    max_pages: 3
+    details: true
+
+  - name: "Balham SW12 - 4+ bedroom houses to convert"
+    url: >-
+      https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=OUTCODE%5E2498&index=0&channel=RES_BUY&viewType=LIST&sortType=6&minBedrooms=4&propertyTypes=terraced%2Csemi-detached%2Cdetached&includeSSTC=true&areaSizeUnit=sqft&currencyCode=GBP&isFetching=false
+    exclude_keywords: ["shared ownership", "retirement", "sheltered", "over 55", "over 60", "park home"]
+    max_pages: 3
+    details: true
+
+  - name: "Elephant and Castle SE1 - 4+ bedroom houses to convert"
+    url: >-
+      https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=OUTCODE%5E2309&index=0&channel=RES_BUY&viewType=LIST&sortType=6&minBedrooms=4&propertyTypes=terraced%2Csemi-detached%2Cdetached&includeSSTC=true&areaSizeUnit=sqft&currencyCode=GBP&isFetching=false
+    exclude_keywords: ["shared ownership", "retirement", "sheltered", "over 55", "over 60", "park home"]
+    max_pages: 2
+    details: true
